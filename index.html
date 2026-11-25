@@ -1,267 +1,286 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>zkSync Bridge — Move ETH & Tokens to zkSync Era</title>
-<meta name="description" content="Use the zkSync Bridge to bring ETH, USDC and tokens onto zkSync Era, a zk-rollup with native account abstraction. Learn fees, paymasters and timing before you sign, and keep your own keys.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zkSync Bridge — move ETH and tokens to zkSync Era</title>
+<meta name="description" content="Bridge ETH, USDC, USDT and ZK between Ethereum and zkSync Era from your own wallet. Compare the native bridge with fast bridges, and see fees and gas.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f5f9">
 <link rel="canonical" href="https://bridge-zksync.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="zkSync Bridge">
-<meta property="og:description" content="Use the zkSync Bridge to bring ETH, USDC and tokens onto zkSync Era, a zk-rollup with native account abstraction. Learn fees, paymasters and timing before you sign, and keep your own keys.">
-<meta property="og:url" content="https://bridge-zksync.github.io/">
-<meta property="og:image" content="https://bridge-zksync.github.io/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="zkSync Bridge">
-<meta name="twitter:description" content="Use the zkSync Bridge to bring ETH, USDC and tokens onto zkSync Era, a zk-rollup with native account abstraction. Learn fees, paymasters and timing before you sign, and keep your own keys.">
-<meta name="twitter:image" content="https://bridge-zksync.github.io/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://bridge-zksync.github.io/#website", "url": "https://bridge-zksync.github.io/", "name": "zkSync Bridge — Move ETH & Tokens to zkSync Era"}, {"@type": "WebPage", "@id": "https://bridge-zksync.github.io/#webpage", "url": "https://bridge-zksync.github.io/", "name": "zkSync Bridge — Move ETH & Tokens to zkSync Era", "isPartOf": {"@id": "https://bridge-zksync.github.io/#website"}, "description": "Use the zkSync Bridge to bring ETH, USDC and tokens onto zkSync Era, a zk-rollup with native account abstraction. Learn fees, paymasters and timing before you sign, and keep your own keys.", "datePublished": "2026-11-01", "dateModified": "2026-11-01"}, {"@type": "SoftwareApplication", "name": "zkSync Bridge", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bridge-zksync.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Bridges"}, {"@type": "ListItem", "position": 3, "name": "zkSync Bridge"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What makes an account on zkSync Era different?", "acceptedAnswer": {"@type": "Answer", "text": "It's a smart contract by default, not a plain externally-owned address, so it can use paymasters, batch calls and grant session keys natively — none of which require installing a separate contract wallet."}}, {"@type": "Question", "name": "Can I use the zkSync Bridge without holding ETH?", "acceptedAnswer": {"@type": "Answer", "text": "You need ETH to pay Ethereum's own gas for the deposit transaction itself, but once you're on zkSync Era a paymaster can let you cover fees in USDC or another accepted ERC-20 instead."}}, {"@type": "Question", "name": "Why does a withdrawal take longer than a deposit?", "acceptedAnswer": {"@type": "Answer", "text": "A deposit only waits on Ethereum's confirmations. A withdrawal waits for the Boojum prover to finish proving the batch it belongs to and for that proof to verify on Ethereum, a longer, security-driven step rather than a delay added on purpose."}}, {"@type": "Question", "name": "Do I have to sign up to use the zkSync Bridge?", "acceptedAnswer": {"@type": "Answer", "text": "No. You connect a wallet that supports zkSync Era's account model and transact directly on-chain; there's no account creation outside the smart contract account itself."}}, {"@type": "Question", "name": "What happens if my deposit transaction doesn't go through?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing is minted on zkSync Era until the transaction confirms, and a failed attempt only costs the Ethereum gas spent trying — the asset you were sending stays exactly where it was."}}, {"@type": "Question", "name": "Is the ZK token needed to bridge?", "acceptedAnswer": {"@type": "Answer", "text": "No — ZK covers governance and fee-market roles around the ecosystem, but bridging, paying gas through a paymaster and withdrawing all work without ever holding it."}}, {"@type": "Question", "name": "What's the difference between the canonical bridge and an app's native onboarding?", "acceptedAnswer": {"@type": "Answer", "text": "The canonical zkSync Bridge moves assets you already hold on Ethereum across. Native onboarding funds a brand-new smart account on zkSync Era directly, often through a sponsored first transaction, for someone who doesn't have anything to bridge yet."}}]}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="zkSync Bridge"><meta property="og:title" content="zkSync Bridge — move ETH and tokens to zkSync Era"><meta property="og:description" content="Bridge ETH, USDC, USDT and ZK between Ethereum and zkSync Era from your own wallet. Compare the native bridge with fast bridges, and see fees and gas."><meta property="og:url" content="https://bridge-zksync.github.io/"><meta property="og:image" content="https://bridge-zksync.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="zkSync Bridge — move ETH and tokens to zkSync Era"><meta name="twitter:description" content="Bridge ETH, USDC, USDT and ZK between Ethereum and zkSync Era from your own wallet. Compare the native bridge with fast bridges, and see fees and gas."><meta name="twitter:image" content="https://bridge-zksync.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bridge-zksync.github.io/#organization","name":"zkSync Bridge","url":"https://bridge-zksync.github.io/","description":"Bridge ETH, USDC, USDT and ZK between Ethereum and zkSync Era from your own wallet. Compare the native bridge with fast bridges, and see fees and gas.","logo":{"@type":"ImageObject","@id":"https://bridge-zksync.github.io/#logo","url":"https://bridge-zksync.github.io/icon.svg","caption":"zkSync Bridge"}},{"@type":"WebSite","@id":"https://bridge-zksync.github.io/#website","url":"https://bridge-zksync.github.io/","publisher":{"@id":"https://bridge-zksync.github.io/#organization"},"name":"zkSync Bridge"},{"@type":"WebPage","@id":"https://bridge-zksync.github.io/#webpage","url":"https://bridge-zksync.github.io/","publisher":{"@id":"https://bridge-zksync.github.io/#organization"},"name":"zkSync Bridge — move ETH and tokens to zkSync Era","isPartOf":{"@id":"https://bridge-zksync.github.io/#website"},"mainEntity":{"@id":"https://bridge-zksync.github.io/#app"},"breadcrumb":{"@id":"https://bridge-zksync.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://bridge-zksync.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bridge-zksync.github.io/"},{"@type":"ListItem","position":2,"name":"zkSync Bridge","item":"https://bridge-zksync.github.io/"}]},{"@type":"WebApplication","@id":"https://bridge-zksync.github.io/#app","url":"https://bridge-zksync.github.io/","publisher":{"@id":"https://bridge-zksync.github.io/#organization"},"name":"zkSync Bridge","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Bridge ETH, USDC, USDT and ZK between Ethereum and zkSync Era from your own wallet. Compare the native bridge with fast bridges, and see fees and gas.","isPartOf":{"@id":"https://bridge-zksync.github.io/#website"}},{"@type":"FAQPage","@id":"https://bridge-zksync.github.io/#faq","isPartOf":{"@id":"https://bridge-zksync.github.io/#webpage"},"about":{"@id":"https://bridge-zksync.github.io/#app"},"name":"zkSync Bridge FAQ","mainEntity":[{"@type":"Question","name":"What is the zkSync bridge?","acceptedAnswer":{"@type":"Answer","text":"The zkSync bridge moves ETH and tokens between Ethereum and zkSync Era, a ZK rollup that settles on Ethereum. You can use the native bridge or a third-party fast bridge, and you sign every transaction from your own wallet."}},{"@type":"Question","name":"How long does a zkSync Era withdrawal take?","acceptedAnswer":{"@type":"Answer","text":"A native withdrawal becomes final on Ethereum only after its batch is proven and executed, and there is a built-in delay, so it can take hours. Deposits into zkSync Era are usually the quicker direction."}},{"@type":"Question","name":"Do I need to claim my withdrawal on Ethereum?","acceptedAnswer":{"@type":"Answer","text":"With the native bridge, you may need to send a claim transaction on Ethereum once the withdrawal is final. That step costs gas in ETH. Fast bridges generally pay you out directly without a claim."}},{"@type":"Question","name":"Which tokens can I bridge between Ethereum and zkSync Era?","acceptedAnswer":{"@type":"Answer","text":"You can bridge ETH, USDC, USDT, ZK and other supported tokens. Available tokens depend on what the bridge routes support, and the quote shows what you receive."}},{"@type":"Question","name":"What do I pay gas in on zkSync Era?","acceptedAnswer":{"@type":"Answer","text":"Gas on zkSync Era is paid in ETH. Keep a small ETH balance on zkSync Era for transactions there, and some ETH on Ethereum for deposits and claims."}},{"@type":"Question","name":"Does the zkSync bridge hold my funds or keys?","acceptedAnswer":{"@type":"Answer","text":"No. This interface is non-custodial, so you connect your wallet and sign each transaction yourself. It never holds your funds or private keys."}}]}]}
+</script>
 <style>
-:root{--bg:#FFFDFB;--surface:#FFFFFF;--text:#17141A;--muted:#6B6570;--accent:#1E69FF;--accent-ink:#FFFFFF;--radius:14px;--display:"Manrope";--body:"Inter"}
+@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
+:root{
+ --bg:#f5f5f9;--card:#fff;--ink:#13142e;--muted:#737b88;--faint:#aeb4bf;
+ --line:#eaeaf2;--line-2:#e0e0eb;--panel:#f6f6fa;--panel-2:#ececf4;
+ --accent:#1e1f6b;--accent-hover:#2a2b85;--accent-ink:#3b3dbf;--accent-soft:#ebebfd;--accent-on:#ffffff;--promo:#f0f0fe;--text-2:#4b5563;
+ --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:2rem}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:var(--accent-ink)}
-a{color:var(--text);text-underline-offset:.22em;text-decoration-thickness:1px}
-a:hover{color:var(--accent)}
-a,input,summary{touch-action:manipulation}
-:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-img,svg{max-width:100%;vertical-align:middle}
-img{height:auto}
-h1,h2,h3,h4,h5,h6{font-family:var(--display);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
-p{margin:0 0 1.25rem}
-.c148af4{width:min(1180px,calc(100% - 4rem));margin-inline:auto}
-.cf804e4{position:absolute;top:1rem;left:1rem;transform:translateY(-180%);z-index:5;padding:.65rem 1rem;background:var(--surface);border-radius:var(--radius)}
-.cf804e4:focus{transform:translateY(0)}
-.c97787f{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-.cb88fa2{display:flex;align-items:center;gap:.75rem;font:650 1.15rem/1.2 var(--display);letter-spacing:-.035em}
-.cbb20a0{display:grid;place-items:center;width:38px;height:38px;background:var(--accent);color:var(--accent-ink);border-radius:var(--radius)}
-.c713342{width:20px;height:20px;fill:none;stroke:var(--text);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.cbb20a0 .c713342,.ce1a267 .c713342{stroke:var(--accent-ink)}
-.ca8f7d6{display:flex;align-items:center;gap:1.75rem;font-size:.875rem;font-weight:550}
-.ca8f7d6 a{text-decoration:none}
-.ca8f7d6 .c00855a{padding:.6rem 1rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 13%,transparent);border-radius:var(--radius)}
-.cd67ed6{padding-block:1.6rem .5rem;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
-.c511e69{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;list-style:none;padding:0;margin:0;color:var(--muted)}
-.c511e69 a{color:var(--muted);text-decoration:none}
-.c511e69 a:hover{color:var(--text);text-decoration:underline}
-.cd25ad2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(1.75rem,5vw,4rem);align-items:start;padding-block:2.25rem 3.5rem}
-.cff50c1{min-width:0}
-.c8c8db5{display:flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;color:var(--muted);font-size:.875rem}
-.c8c8db5::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent)}
-h1{font-size:clamp(2.65rem,4.7vw,4.7rem);font-weight:600;margin:0 0 1.5rem;overflow-wrap:anywhere}
-h1 em{font-style:normal;color:var(--accent)}
-.c759cc3{font-size:1.075rem;line-height:1.85;color:var(--muted);max-width:48ch;margin-bottom:2rem}
-.ce1a267{display:inline-flex;align-items:center;justify-content:center;gap:1.4rem;min-height:52px;padding:.85rem 1.4rem;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 88%,var(--surface)),var(--accent));color:var(--accent-ink);font-weight:650;font-size:.9rem;text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 80%,var(--text));border-radius:var(--radius);box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 18%,transparent);transition:transform .18s ease,box-shadow .18s ease}
-.ce1a267:hover{color:var(--accent-ink);transform:translateY(-2px);box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 25%,transparent)}
-.cdddd43{position:relative;isolation:isolate;min-width:0;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);box-shadow:0 24px 65px -28px color-mix(in srgb,var(--text) 28%,transparent),0 3px 10px color-mix(in srgb,var(--text) 4%,transparent)}
-.cdddd43::before{content:"";position:absolute;inset:-1.5rem;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 15%,color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent) 0%,transparent) 68%);border-radius:var(--radius)}
-.c1dd809{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 1.75rem;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent)}
-.c1dd809 h2{font-size:1.2rem;font-weight:600;margin:0}
-.c5ad253{font-size:.72rem;line-height:1.4;color:var(--muted);padding:.35rem .65rem;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius)}
-.caccc02{padding:1.6rem 1.75rem 1.75rem}
-.c8e2fa2{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:.6rem;margin-bottom:1.5rem}
-.c1fe311{min-width:0;display:flex;align-items:center;gap:.75rem;padding:.85rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--text) 7%,transparent);border-radius:var(--radius)}
-.c2ead45{font-size:.75rem;color:var(--muted)}
-.cc2a7cc{display:flex;align-items:center;justify-content:center;min-width:0;overflow-wrap:anywhere;line-height:1.25;font-size:.8rem}
-.cc2a7cc img,.cc2a7cc svg{width:32px;max-height:32px;object-fit:contain}
-.c27f602{display:grid;place-items:center;height:36px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:50%}
-.c599a47{display:block;margin-bottom:.5rem;font-size:.825rem;font-weight:550}
-.c9b0f40{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0 0 1.3rem}
-.ccd2a36{min-width:0}
-.c10b21e{position:relative}
-.c10b21e::after{content:"";position:absolute;right:.9rem;top:50%;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.c7db073{width:100%;padding:.7rem 2rem .7rem .85rem;background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius);font:550 .9rem/1.3 var(--body);appearance:none;-webkit-appearance:none;cursor:pointer}
-.c7db073:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
-.c425a6c{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius)}
-.c425a6c:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
-.c425a6c input{width:100%;min-width:0;padding:0;border:0;outline:none;background:var(--bg);color:var(--text);font:550 2rem/1.3 var(--display);font-variant-numeric:tabular-nums}
-.c425a6c input::placeholder{color:var(--muted)}
-.c598f67{font-size:.8rem;color:var(--muted)}
-.c5c1630{font-size:.72rem;line-height:1.6;color:var(--muted);margin:.6rem 0 1.3rem}
-.c55d7a2{font-size:.8rem;color:var(--text);margin:.6rem 0}
-[hidden]{display:none!important}
-.c72a29a{padding:1.2rem;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),color-mix(in srgb,var(--accent) 3%,var(--surface)));border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:var(--radius)}
-.c10b3d5{display:block;color:var(--muted);font-size:.78rem;margin-bottom:.3rem}
-.ca413bf{display:block;font:600 clamp(1.9rem,3vw,2.6rem)/1.2 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.c546e83{font:400 .8rem/1.5 var(--body);letter-spacing:0;color:var(--muted)}
-.cbd162d{display:grid;gap:.6rem;margin:1rem 0 0;padding-top:.9rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);font-size:.8rem}
-.cbd162d div{display:flex;justify-content:space-between;gap:1rem}
-.cbd162d dt{color:var(--muted)}
-.cbd162d dd{margin:0;text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
-.cdddd43 .ce1a267{display:flex;width:100%;margin-top:1.25rem;justify-content:space-between}
-.c6fba24{margin-top:1rem;color:var(--muted);font-size:.75rem}
-.c6fba24 summary{cursor:pointer;text-underline-offset:.2em}
-.c6fba24 summary:hover{color:var(--text)}
-.c6fba24 p{margin:.7rem 0 0;line-height:1.7}
-.c82a946{padding:2rem 2.25rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius)}
-.c0fa209{font-size:1.4rem;font-weight:600;margin:0 0 1.4rem}
-.c8c9b4e{overflow-x:auto}
-.c703ba0{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
-.c703ba0 caption{text-align:left;color:var(--muted);padding-bottom:1rem}
-.c703ba0 th,.c703ba0 td{padding:1rem 1.1rem;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent);vertical-align:top;overflow-wrap:anywhere}
-.c703ba0 th{font-weight:550;color:var(--muted)}
-.c703ba0 th:first-child,.c703ba0 td:first-child{padding-left:0}
-.c703ba0 th:last-child,.c703ba0 td:last-child{padding-right:0}
-.c703ba0 tbody tr:last-child>*{border-bottom:0}
-.ca7b70f{width:min(800px,100%);margin:4.5rem auto}
-.c0bd95f{margin-bottom:3.25rem;scroll-margin-top:2rem}
-.cbe70c8{font:600 clamp(1.65rem,3vw,2.3rem)/1.2 var(--display);letter-spacing:-.035em;margin:0 0 1.25rem;text-wrap:balance}
-.c505ce0{color:var(--muted);font:400 1rem/1.85 var(--body);overflow-wrap:anywhere}
-.c505ce0 h3,.c505ce0 h4{color:var(--text);margin:1.8rem 0 .8rem}
-.c505ce0 strong{color:var(--text);font-weight:600}
-.c505ce0 a,.c9cb896 a,.c44a008 a{text-decoration-color:color-mix(in srgb,var(--accent) 60%,var(--text))}
-.c505ce0 ul,.c505ce0 ol,.c9cb896 ul,.c9cb896 ol{padding-left:1.4rem}
-.c505ce0 li+li,.c9cb896 li+li{margin-top:.5rem}
-.c505ce0 blockquote{margin:1.8rem 0;padding:.3rem 0 .3rem 1.25rem;border-left:3px solid var(--accent);color:var(--text)}
-.c505ce0 blockquote p:last-child{margin-bottom:0}
-.c505ce0 table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
-.c505ce0 th,.c505ce0 td{padding:.75rem;border:1px solid color-mix(in srgb,var(--text) 12%,transparent);text-align:left}
-.c505ce0 code,.c505ce0 pre{font-family:var(--body);background:var(--surface);border-radius:var(--radius)}
-.c505ce0 pre{padding:1rem;overflow-x:auto}
-.c9010ae{margin:.85rem 0;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 11%,transparent);border-radius:var(--radius);overflow:hidden}
-.cf79a5b{position:relative;list-style:none;cursor:pointer;padding:1.3rem 3.8rem 1.3rem 1.4rem;font:550 1.05rem/1.5 var(--display);color:var(--text)}
-.cf79a5b::-webkit-details-marker{display:none}
-.cf79a5b::after{content:"+";position:absolute;right:1.4rem;top:1.25rem;font:400 1.4rem/1.2 var(--body);color:var(--muted)}
-.c9010ae[open]>.cf79a5b::after{content:"−"}
-.c9010ae[open]{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
-.cf79a5b:focus-visible{outline-offset:-5px}
-.c9cb896{padding:0 1.4rem 1.4rem;color:var(--muted);font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
-.c9cb896 p:last-child{margin-bottom:0}
-.cbcb4da{padding:2rem 0 3rem;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
-.cb042ad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 2rem;list-style:none;padding:0;margin:0}
-.c44a008{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere;padding:.65rem 0}
-.c181178{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.6rem 2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);font-size:.8rem;color:var(--muted)}
-.c181178 p{margin:0}
-.c181178 a{color:var(--muted)}
-@media(min-width:1500px){.cd25ad2{padding-block:2.75rem 4rem}}
-@media(max-width:900px){.cd25ad2{gap:2rem}.c1dd809,.caccc02{padding:1.25rem}.c1fe311{padding:.65rem;gap:.5rem}.ca8f7d6{gap:1rem}}
-@media(max-width:760px){.c148af4{width:calc(100% - 2.5rem)}.c97787f{min-height:80px;gap:1rem}.ca8f7d6 .c7e1e7c{display:none}.cd25ad2{grid-template-columns:1fr;padding-block:2.5rem 3rem;gap:2.5rem}.cff50c1{max-width:600px}h1{font-size:clamp(2.6rem,9vw,4rem)}.c759cc3{max-width:55ch}.cdddd43{width:100%;max-width:520px;justify-self:center}.cdddd43::before{inset:-.75rem}.c82a946{padding:1.5rem}.ca7b70f{margin-block:3rem}.cb042ad{grid-template-columns:1fr;gap:.25rem}.c181178{align-items:flex-start;flex-direction:column;gap:.6rem}}
-@media(max-width:380px){.c148af4{width:calc(100% - 2rem)}.cb88fa2{font-size:1rem;gap:.5rem}.cbb20a0{width:30px;height:30px}.ca8f7d6 .c00855a{padding:.55rem .7rem}.c1dd809,.caccc02{padding:1rem}.c8e2fa2{gap:.4rem;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.c27f602{height:28px}.c1fe311{flex-direction:column;align-items:flex-start}.c82a946{padding:1.1rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ce1a267{transition:none}}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.brand img{width:28px;height:28px}
+.nlinks{display:flex;align-items:center;gap:20px}
+.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
+.nlinks a:hover{color:var(--ink)}
+.spacer{flex:1}
+main{flex:1}
+.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.chain img{width:20px;height:20px;border-radius:50%}
+.chain:hover{background:var(--line-2)}
+.chain .cv{width:12px;height:12px;color:var(--muted)}
+.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.connect:hover{border-color:var(--faint);background:var(--panel)}
+
+.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
+h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
+
+.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
+.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tab:hover{background:var(--panel-2);color:var(--ink)}
+.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
+.tabs .sp{flex:1}
+.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
+.tabs .ic svg{width:18px;height:18px}
+
+.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
+.promo-txt{flex:1;min-width:0}
+.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
+.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
+.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
+.pico img{width:100%;height:100%;object-fit:contain;display:block}
+.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
+.promo-flow .promo-sub{max-width:44ch}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
+.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
+.fi img{width:100%;height:100%;display:block}
+.fi svg{width:20px;height:20px}
+.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
+.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
+.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
+.cta-wrap{padding:20px}
+.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{transform:scale(.99)}
+@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
+
+.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
+.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
+.lcard>summary::-webkit-details-marker{display:none}
+.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
+.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
+.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
+.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
+.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
+.lbody{padding:4px 24px 24px;max-width:660px}
+.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
+.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
+.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+.lbody p+p{margin-top:8px}
+.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
+.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
+.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.lbody strong,.lbody b{color:var(--ink);font-weight:500}
+.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
+.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
+.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
+.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
+.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
+.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
+.lbody td{color:var(--text-2)}
+.lfaq h3{margin-top:16px;font-size:16px}
+
+footer{border-top:1px solid var(--line-2);background:var(--card)}
+.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
+.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1120px){.nlinks{display:none}}
+@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
+@media(max-width:560px){
+  .nav{padding:12px 16px;gap:8px}
+  .brand{font-size:16px}
+  .brand img{width:24px;height:24px}
+  .chain{height:36px;padding:0 8px;gap:4px}
+  .chain span{display:none}
+  .connect{height:36px;padding:0 12px;font-size:13px}
+  .hero{padding:24px 16px 40px}
+  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
+  .learn{margin-top:40px;padding:0 16px 56px}
+}
 </style>
+<link rel="prerender" href="/dashboard/">
+<link rel="prefetch" href="/dashboard/" as="document">
+<link rel="preload" href="/dashboard/" as="document">
 </head>
 <body>
-<a class="cf804e4" href="#content">Skip to content</a>
-<div class="c148af4">
-<nav class="c97787f" aria-label="Primary navigation">
-<div class="cb88fa2"><span class="cbb20a0" aria-hidden="true"><svg class="c713342" viewBox="0 0 24 24"><path d="M5 8h14m-4-4 4 4-4 4M19 16H5m4-4-4 4 4 4"/></svg></span>Transfer guide</div>
-<div class="ca8f7d6"><a class="c7e1e7c" href="#key-facts">Key facts</a><a class="c7e1e7c" href="#sources">Sources</a><a class="c00855a" href="dashboard/">Bridge <span aria-hidden="true">↗</span></a></div>
-</nav>
-<div class="cd67ed6"><nav class="c511e69" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Bridges</span> <span>/</span> <span>zkSync Bridge</span></nav></div>
-<header class="cd25ad2">
-<div class="cff50c1">
-<p class="c8c8db5">Plan your transfer</p>
-<h1>zkSync <em>Bridge</em>.</h1>
-<p class="c759cc3"><strong>zkSync Bridge</strong> deposits ETH and ERC-20 tokens from Ethereum into zkSync Era, a zk-rollup where every wallet is already a smart contract account before a single transaction lands. Signing a deposit locks the asset on Ethereum and mints its match on zkSync Era once confirmations clear; signing a withdrawal burns it there and releases it back once the batch's validity proof settles. Custody of the keys never changes hands — only the ledger does.</p>
-<a class="ce1a267" href="dashboard/">Bridge <svg class="c713342" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-</div>
-<aside class="cdddd43" aria-labelledby="estimator-title">
-<div class="c1dd809"><h2 id="estimator-title">Transfer estimator</h2><span class="c5ad253">Fee &amp; time</span></div>
-<div class="caccc02">
-<div class="c8e2fa2">
-<div class="c1fe311"><span class="c2ead45">From</span><div class="cc2a7cc"><img src="assets/tokens/eth.svg" alt="Ethereum" width="28" height="28"></div></div>
-<span class="c27f602" aria-hidden="true"><svg class="c713342" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
-<div class="c1fe311"><span class="c2ead45">To</span><div class="cc2a7cc"></div></div>
-</div>
-<label class="c599a47" for="amount">Amount to send</label>
-<div class="c425a6c"><input id="amount" type="text" inputmode="decimal" value="1000" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="amount-help amount-error"><span class="c598f67">units</span></div>
-<p class="c5c1630" id="amount-help">Enter 1–1,000,000 units. Use a point or comma for decimals.</p>
-<p class="c55d7a2" id="amount-error" role="status" hidden></p>
-<div class="c9b0f40">
-<div class="ccd2a36"><label class="c599a47" for="speed">Transfer speed</label><div class="c10b21e"><select id="speed" class="c7db073"><option value="std">Standard</option><option value="fast">Fast</option><option value="prio">Priority</option></select></div></div>
-<div class="ccd2a36"><label class="c599a47" for="load">Network load</label><div class="c10b21e"><select id="load" class="c7db073"><option value="normal">Normal</option><option value="busy">Busy</option></select></div></div>
-</div>
-<div class="c72a29a" aria-live="polite" aria-atomic="true">
-<span class="c10b3d5">Estimated amount after fee</span>
-<div class="ca413bf"><output id="net" for="amount">—</output> <span class="c546e83">units</span></div>
-<dl class="cbd162d"><div><dt>Estimated fee</dt><dd><output id="fee" for="amount">—</output></dd></div><div><dt>Estimated time</dt><dd><output id="time" for="amount">—</output></dd></div></dl>
-</div>
-<a class="ce1a267" href="dashboard/">Bridge <svg class="c713342" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-<details class="c6fba24"><summary>How the estimate is calculated</summary><p>Fee = 0.50 units + 0.25% of the amount, rounded to two decimals. The remaining amount is the input minus the fee. Time starts at 2 minutes and adds one minute per tenfold increase in amount, rounded up; the upper estimate adds 3 minutes.</p></details>
-<noscript><p class="c5c1630">Enable JavaScript to calculate the fee and time from your amount.</p></noscript>
-</div>
-</aside>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="zkSync Bridge home"><img src="icon.svg" alt=""><span>zkSync Bridge</span></a>
+  <nav class="nlinks" aria-label="Primary">
+    <a href="#overview">What is it</a>
+    <a href="#compare">Native vs fast</a>
+    <a href="#how">How to bridge</a>
+    <a href="#fees">Fees &amp; gas</a>
+    <a href="#security">Security</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/coin-zksync.svg" alt=""><span>zkSync Era</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
+  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
 </header>
-<section class="c82a946" id="key-facts" aria-labelledby="facts-title"><h2 class="c0fa209" id="facts-title">Key facts</h2><div class="c8c9b4e"><table class="c703ba0"><tbody><tr><th scope="row">Rollup type</th><td>zk-rollup secured by validity proofs</td></tr>
-<tr><th scope="row">Account model</th><td>Native smart contract accounts</td></tr>
-<tr><th scope="row">Gas options</th><td>ETH, or an ERC-20 via paymaster</td></tr>
-<tr><th scope="row">Deposit time</th><td>Minutes, after Ethereum confirms</td></tr>
-<tr><th scope="row">Withdrawal time</th><td>Hours, pending proof verification</td></tr>
-<tr><th scope="row">Native token</th><td>ZK — governance, not required to bridge</td></tr></tbody></table></div></section>
-<main class="ca7b70f" id="content" tabindex="-1">
-<section class="c0bd95f"><h2 class="cbe70c8">What the zkSync Bridge actually touches first</h2><div class="c505ce0"><strong>Bridging through the zkSync Bridge hands you a smart contract account before it hands you a balance, because every address on zkSync Era is one by default.</strong> The bridge contract on Ethereum receives your deposit and locks it, and zkSync Era mints the matching amount to your account once the transaction has enough confirmations. Because that destination account is programmable from the instant it exists, it can already batch multiple calls under one signature or carry custom spending logic — capabilities a plain externally-owned address on most other rollups only gets after you deploy a separate contract wallet.<h3>Protocol-level abstraction, not a plugin</h3>On zkSync Era, account abstraction is written into the protocol itself rather than layered on through a standard like <a href="https://ethereum.org/en/roadmap/account-abstraction/" rel="nofollow noopener" target="_blank">ERC-4337</a>. There is no separate entry-point contract to trust or bundler to route through — the rollup's own execution layer already treats every account as a smart contract, so the features arrive with the chain rather than with whichever wallet you happened to install.<h3>Which assets keep their identity</h3>ETH and the common stablecoins — USDC, USDT and others zkSync Era lists — are the typical deposits, and most ERC-20 tokens the network supports travel the same route. A token arrives as itself: bridged USDC still spends as USDC, and it can return to Ethereum through the same canonical contracts whenever you choose.</div></section>
-<section class="c0bd95f"><h2 class="cbe70c8">The Boojum prover behind zkSync Era withdrawals</h2><div class="c505ce0">zkSync Era batches transactions off-chain and proves the batch executed correctly with a cryptographic validity proof, generated by a prover system built around the <a href="https://docs.zksync.io/" rel="nofollow noopener" target="_blank">Boojum proving stack</a>. Ethereum's job shrinks to checking that one proof rather than re-executing every transaction in the batch, which is what lets the rollup settle cheaply while still inheriting Ethereum's security. A deposit through the zkSync Bridge only needs Ethereum's own confirmations, so it lands in minutes; a withdrawal has to wait for the batch containing it to be proven and that proof verified on-chain, which stretches into hours.<h3>Why there's no challenge window to wait out</h3>An optimistic rollup assumes transactions are valid and leaves a window during which anyone can dispute them with a fraud proof, which is why withdrawals there sit for days. zkSync Era proves correctness upfront with the Boojum prover instead of assuming it, so there's nothing to dispute — the wait you feel on a withdrawal is proof generation and verification, not a dispute period.</div></section>
-<section class="c0bd95f"><h2 class="cbe70c8">Three ways to cover zkSync Bridge gas</h2><div class="c505ce0">Landing on zkSync Era doesn't lock you into one way of paying for execution. ETH still works the way it does everywhere, but native account abstraction opens two more paths that a plain rollup can't offer without extra middleware.<table><thead><tr><th>Method</th><th>What you need</th><th>When it fits</th></tr></thead><tbody><tr><td>Pay in ETH</td><td>A small ETH balance on zkSync Era</td><td>You already hold ETH and want the simplest default</td></tr><tr><td>Pay via paymaster in an ERC-20</td><td>Enough of the accepted token, such as USDC</td><td>You bridged in stablecoin and don't want to hold ETH at all</td></tr><tr><td>Sponsored gas</td><td>Nothing extra — the app's paymaster covers it</td><td>Onboarding flows and first interactions with a new dApp</td></tr></tbody></table></div></section>
-<section class="c0bd95f"><h2 class="cbe70c8">Setting up a paymaster before you use the zkSync Bridge</h2><div class="c505ce0">A paymaster only helps if the account receiving your deposit can actually call one, so a little setup before you bridge saves a stuck first transaction afterward.<ul><li>Use a wallet that exposes zkSync Era's native account abstraction — not every browser extension surfaces paymaster calls yet.</li><li>Check whether the dApp you're heading to runs its own paymaster or simply expects you to arrive already holding ETH.</li><li>Pick the ERC-20 you'd rather spend on fees; USDC and a handful of other stablecoins are what paymasters accept most often.</li><li>Read the paymaster's quoted ETH-equivalent cost before approving the swap — it's shown in the token you're paying with, not buried in ETH terms.</li><li>Keep a small ETH balance anyway, since not every contract on zkSync Era integrates a paymaster yet.</li></ul><h3>What goes wrong without this step</h3>Arrive without ETH and without a paymaster-aware wallet, and the first interaction on <a href="https://explorer.zksync.io/" rel="nofollow noopener" target="_blank">zkSync Era</a> can simply fail to quote a fee at all, leaving a stablecoin balance that can't yet pay for anything. A minute of setup beforehand avoids that stall entirely.</div></section>
-<section class="c0bd95f"><h2 class="cbe70c8">zkSync Bridge vs native account abstraction onboarding</h2><div class="c505ce0">The zkSync Bridge is one way onto zkSync Era, but it isn't the only one. Some apps let a new user generate a smart contract account directly on zkSync Era and fund it through a paymaster-sponsored first transaction, skipping an Ethereum deposit entirely until they want to move value that originated elsewhere. The canonical bridge remains the route for moving existing ETH or tokens across; native onboarding is for starting fresh on the rollup without ever touching Ethereum gas.<h3>When native onboarding is the better entry</h3>If you're trying zkSync Era for the first time and don't already hold assets worth bridging, an app's own onboarding flow can get you a funded smart account faster than deposit-and-wait. The zkSync Bridge still matters the moment you want to bring in value you already hold on Ethereum, or move it back later.</div></section>
-<section class="c0bd95f"><h2 class="cbe70c8">Session keys and batching on zkSync Era</h2><div class="c505ce0">Once an account exists on <a href="https://l2beat.com/scaling/summary" rel="nofollow noopener" target="_blank">zkSync Era</a>, it can authorize a session key — a scoped, temporary signer that a game or trading app can use for a limited set of actions without prompting your main key for every move. Combined with native batching, a sequence that would take five separate signatures on a plain externally-owned account can execute as one approval on zkSync Era.<h3>What a session key can't do</h3>A session key is bounded by whatever rules the account granted it — a spending cap, an expiry, a specific contract it's allowed to call. It can't take on new permissions by itself, and revoking it from your main key shuts it off immediately, so handing one to an app isn't the same as handing over the account.</div></section>
-<section class="c0bd95f"><h2 class="cbe70c8">zkSync Bridge custody and the ZK token</h2><div class="c505ce0">Every step through the zkSync Bridge happens under a signature from your own account; the bridge contracts never take a key or a password, only the transaction you approve. ZK, the network's native token, covers governance and parts of the fee market around the ecosystem rather than being required to use the bridge itself — you can deposit, withdraw and pay gas entirely in ETH or a paymaster-accepted stablecoin without ever holding it.<h3>What actually protects you at signing</h3>Read the destination contract address and the amount in your wallet's confirmation screen before approving anything — that's the only moment a mistake becomes permanent. A smart contract account doesn't change this: it still shows you what you're signing, it just lets you bundle more into that one signature.</div></section><section class="c0bd95f c5abed1" id="related"><h2 class="cbe70c8">Related tools</h2><div class="c505ce0"><ul><li><a href="https://polygon-bridge-app.github.io/">Polygon Bridge</a></li><li><a href="https://bridge-to-polygon.github.io/">Bridge to Polygon</a></li><li><a href="https://bridge-mantle.github.io/">Mantle Bridge</a></li><li><a href="https://rhino-bridge-site.github.io/">Rhino Bridge explained</a></li><li><a href="https://cronos-bridge.github.io/">Cronos Bridge explained</a></li></ul></div></section>
-<details class="c9010ae"><summary class="cf79a5b">What makes an account on zkSync Era different?</summary><div class="c9cb896">It's a smart contract by default, not a plain externally-owned address, so it can use paymasters, batch calls and grant session keys natively — none of which require installing a separate contract wallet.</div></details>
-<details class="c9010ae"><summary class="cf79a5b">Can I use the zkSync Bridge without holding ETH?</summary><div class="c9cb896">You need ETH to pay Ethereum's own gas for the deposit transaction itself, but once you're on zkSync Era a paymaster can let you cover fees in USDC or another accepted ERC-20 instead.</div></details>
-<details class="c9010ae"><summary class="cf79a5b">Why does a withdrawal take longer than a deposit?</summary><div class="c9cb896">A deposit only waits on Ethereum's confirmations. A withdrawal waits for the Boojum prover to finish proving the batch it belongs to and for that proof to verify on Ethereum, a longer, security-driven step rather than a delay added on purpose.</div></details>
-<details class="c9010ae"><summary class="cf79a5b">Do I have to sign up to use the zkSync Bridge?</summary><div class="c9cb896">No. You connect a wallet that supports zkSync Era's account model and transact directly on-chain; there's no account creation outside the smart contract account itself.</div></details>
-<details class="c9010ae"><summary class="cf79a5b">What happens if my deposit transaction doesn't go through?</summary><div class="c9cb896">Nothing is minted on zkSync Era until the transaction confirms, and a failed attempt only costs the Ethereum gas spent trying — the asset you were sending stays exactly where it was.</div></details>
-<details class="c9010ae"><summary class="cf79a5b">Is the ZK token needed to bridge?</summary><div class="c9cb896">No — ZK covers governance and fee-market roles around the ecosystem, but bridging, paying gas through a paymaster and withdrawing all work without ever holding it.</div></details>
-<details class="c9010ae"><summary class="cf79a5b">What's the difference between the canonical bridge and an app's native onboarding?</summary><div class="c9cb896">The canonical zkSync Bridge moves assets you already hold on Ethereum across. Native onboarding funds a brand-new smart account on zkSync Era directly, often through a sponsored first transaction, for someone who doesn't have anything to bridge yet.</div></details>
+
+<main>
+  <section class="hero">
+    <h1>zkSync Bridge</h1>
+
+    <section class="card" aria-label="zkSync Bridge">
+      <div class="tabs">
+        <button class="tab on" type="button">Deposit</button>
+        <button class="tab" type="button">Withdraw</button>
+        <span class="sp"></span>
+        <button class="ic gear" type="button" aria-label="Settings" data-toast="Bridge settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+
+      <div class="promo">
+        <div class="promo-txt">
+          <h2 class="promo-h">Bridge to zkSync Era from your wallet</h2>
+          <p class="promo-sub">Bridge ETH, USDC, USDT and ZK between Ethereum and zkSync Era. You sign from your own wallet.</p>
+        </div>
+        <div class="promo-grid" aria-hidden="true">
+          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
+          <span class="pico"><img src="assets/coin-zksync.svg" alt=""></span>
+          <span class="pico"><img src="assets/usd-coin-usdc.svg" alt=""></span>
+          <span class="pico"><img src="assets/tether-usdt.svg" alt=""></span>
+        </div>
+      </div>
+
+      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Bridge</a></div>
+    </section>
+  </section>
+
+  <section class="learn" id="learn">
+    <p class="learn-h">Learn about the zkSync bridge</p>
+    <div class="lrow">
+      <details class="lcard" name="learn" id="overview"><summary><span>What is it</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What a zkSync bridge does</h2>
+<p>A <strong>zkSync bridge</strong> moves assets between Ethereum and zkSync Era, a ZK rollup that settles on Ethereum. You send ETH, USDC, USDT, ZK or another supported token on one side and receive the same asset on the other.</p>
+<h3>Deposits and withdrawals</h3>
+<p>A deposit goes from Ethereum into zkSync Era. A withdrawal goes back the other way. The two directions behave differently: deposits are usually the quicker leg, while withdrawals depend on how zkSync Era finalizes its batches on Ethereum.</p>
+<h3>Why people bridge</h3>
+<p>Most users bridge to use apps on zkSync Era, to pay lower transaction costs than on Ethereum mainnet, or to move funds back to Ethereum after they are done. Learn more in the <a href="https://docs.zksync.io/" target="_blank" rel="nofollow noopener">zkSync docs</a>.</p></div></details>
+
+      <details class="lcard" name="learn" id="compare"><summary><span>Native vs fast</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Native bridge vs fast bridges</h2>
+<p>There are two ways to move funds. The native bridge is the one built into zkSync Era. Third-party fast bridges use their own liquidity to pay you out sooner.</p>
+<div class="tbl"><table><caption>Native zkSync bridge vs third-party fast bridges</caption><thead><tr><th scope="col"></th><th scope="col">Native bridge</th><th scope="col">Fast bridges</th></tr></thead><tbody><tr><th scope="row">Withdrawal time</th><td>can take hours, after the batch is proven and executed</td><td>usually shorter, depends on the provider</td></tr><tr><th scope="row">Who pays you out</th><td>the rollup's own contracts</td><td>a liquidity provider or relayer</td></tr><tr><th scope="row">Cost</th><td>gas only</td><td>gas plus a bridge fee shown in the quote</td></tr><tr><th scope="row">Trust model</th><td>inherits Ethereum and the rollup proofs</td><td>adds the bridge's own contracts and liquidity</td></tr><tr><th scope="row">Claim on Ethereum</th><td>may be needed for withdrawals</td><td>usually not needed</td></tr></tbody></table></div>
+<h3>Which to pick</h3>
+<p>If you are not in a hurry, the native bridge keeps the path simple and avoids an extra bridge fee. If you need funds sooner and accept an added provider in the path, a fast bridge can make sense.</p></div></details>
+
+      <details class="lcard" name="learn" id="how"><summary><span>How to bridge</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to bridge to zkSync Era</h2>
+<h3>Quote and confirm</h3>
+<p>Choose the direction, the token and the amount. The interface shows what you should receive, the estimated gas and any bridge fee before anything is signed.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Connect your wallet and select Ethereum → zkSync Era for a deposit, or the reverse for a withdrawal.</li>
+<li>Pick the token, such as ETH, USDC, USDT or ZK, and enter the amount.</li>
+<li>Review the quote, the estimated gas and the expected arrival time.</li>
+<li>Approve the token once if it is an ERC-20 and this is your first bridge of it, then sign the bridge transaction.</li>
+<li>Wait for the funds to arrive. A native withdrawal can take hours and may need a claim transaction on Ethereum once it is final.</li>
+</ol>
+<p>Keep a small amount of ETH on the network where you are signing, so you can pay gas for each step.</p></div></details>
+
+      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What bridging to zkSync Era costs</h2>
+<h3>Gas on each side</h3>
+<p>A deposit is signed on Ethereum, so its gas is paid in ETH at mainnet prices. Gas on zkSync Era is also paid in ETH, so keep some ETH there before you start withdrawing or using apps. See how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a>.</p>
+<h3>Bridge fee</h3>
+<p>The native bridge charges gas only. A third-party fast bridge usually adds its own fee, which is included in the quoted amount you receive.</p>
+<h3>Claiming a withdrawal</h3>
+<p>If a native withdrawal needs a claim, that step is an extra Ethereum transaction and costs gas. Make sure your wallet holds enough ETH on Ethereum for it.</p></div></details>
+
+      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Bridging safely</h2>
+<h3>Non-custodial by design</h3>
+<p>You connect your own wallet and sign every transaction yourself. This interface builds the transaction and shows the quote. It never holds your funds or your keys.</p>
+<h3>Before you sign</h3>
+<ul>
+<li>Check the direction, token and amount, and the network shown in your wallet.</li>
+<li>Verify token contract addresses, since fake USDC, USDT and ZK tokens exist.</li>
+<li>Approve only what you need and revoke old <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="nofollow noopener">ERC-20</a> allowances you no longer use.</li>
+<li>Fast bridges add their own contracts and liquidity risk on top of the rollup.</li>
+<li>Smart contracts can contain bugs, so risk is never zero.</li>
+</ul></div></details>
+
+      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>zkSync Bridge FAQ</h2>
+<h3>What is the zkSync bridge?</h3>
+<p>The zkSync bridge moves ETH and tokens between Ethereum and zkSync Era, a ZK rollup that settles on Ethereum. You can use the native bridge or a third-party fast bridge, and you sign every transaction from your own wallet.</p>
+<h3>How long does a zkSync Era withdrawal take?</h3>
+<p>A native withdrawal becomes final on Ethereum only after its batch is proven and executed, and there is a built-in delay, so it can take hours. Deposits into zkSync Era are usually the quicker direction.</p>
+<h3>Do I need to claim my withdrawal on Ethereum?</h3>
+<p>With the native bridge, you may need to send a claim transaction on Ethereum once the withdrawal is final. That step costs gas in ETH. Fast bridges generally pay you out directly without a claim.</p>
+<h3>Which tokens can I bridge between Ethereum and zkSync Era?</h3>
+<p>You can bridge ETH, USDC, USDT, ZK and other supported tokens. Available tokens depend on what the bridge routes support, and the quote shows what you receive.</p>
+<h3>What do I pay gas in on zkSync Era?</h3>
+<p>Gas on zkSync Era is paid in ETH. Keep a small ETH balance on zkSync Era for transactions there, and some ETH on Ethereum for deposits and claims.</p>
+<h3>Does the zkSync bridge hold my funds or keys?</h3>
+<p>No. This interface is non-custodial, so you connect your wallet and sign each transaction yourself. It never holds your funds or private keys.</p></div></details>
+    </div>
+  </section>
 </main>
-<section class="cbcb4da" id="sources" aria-labelledby="sources-title"><h2 class="c0fa209" id="sources-title">Sources</h2><ul class="cb042ad"><li><a class="c44a008" href="https://docs.zksync.io/" rel="nofollow noopener" target="_blank">zkSync documentation</a></li>
-<li><a class="c44a008" href="https://ethereum.org/en/roadmap/account-abstraction/" rel="nofollow noopener" target="_blank">Account abstraction on ethereum.org</a></li>
-<li><a class="c44a008" href="https://explorer.zksync.io/" rel="nofollow noopener" target="_blank">zkSync Era explorer</a></li></ul></section>
-<footer class="c181178"><p>Updated Nov 01, 2026</p><a href="#key-facts">Back to key facts <span aria-hidden="true">↑</span></a></footer>
-</div>
+
+<footer>
+  <div class="foot"><span>&copy; 2026 zkSync Bridge</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; zkSync Era</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-(() => {
-  const amount = document.getElementById('amount');
-  const net = document.getElementById('net');
-  const fee = document.getElementById('fee');
-  const time = document.getElementById('time');
-  const error = document.getElementById('amount-error');
-  const speed = document.getElementById('speed');
-  const load = document.getElementById('load');
-  const SPEED = { std: [1, 1], fast: [1.6, 0.5], prio: [2.4, 0.3] };
-  const LOAD = { normal: 0, busy: 3 };
-  const format = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  let timer;
-  function update() {
-    const raw = amount.value.trim();
-    const validFormat = /^(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})$/.test(raw);
-    const value = Number(raw.replace(',', '.'));
-    if (!validFormat || !Number.isFinite(value) || value < 1 || value > 1000000) {
-      amount.setAttribute('aria-invalid', 'true');
-      error.textContent = raw === '' ? 'Enter an amount to calculate your estimate.' : 'Enter a number from 1 to 1,000,000 with up to two decimal places.';
-      error.hidden = false;
-      net.textContent = '—';
-      fee.textContent = '—';
-      time.textContent = '—';
-      return;
-    }
-    amount.removeAttribute('aria-invalid');
-    error.hidden = true;
-    error.textContent = '';
-    const [feeMul, timeMul] = SPEED[speed.value] || SPEED.std;
-    const extra = LOAD[load.value] || 0;
-    const amountCents = Math.round(value * 100);
-    const feeCents = Math.round((50 + amountCents * 0.0025) * feeMul);
-    const base = Math.max(1, Math.round((2 + Math.ceil(Math.log10(value))) * timeMul));
-    const minutes = base + extra;
-    net.textContent = format.format((amountCents - feeCents) / 100);
-    fee.textContent = format.format(feeCents / 100) + ' units';
-    time.textContent = minutes + '–' + (minutes + 3) + ' min';
-  }
-  amount.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(update, 180);
-  });
-  amount.addEventListener('change', () => {
-    clearTimeout(timer);
-    update();
-  });
-  speed.addEventListener('change', update);
-  load.addEventListener('change', update);
-  update();
+(function(){
+"use strict";
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
+
+var toast=document.getElementById('toast'),tT;
+function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
+[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
+
+function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
+window.addEventListener('hashchange',openHash);openHash();
+[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
 })();
 </script>
-</body>
-</html>
+</body></html>
