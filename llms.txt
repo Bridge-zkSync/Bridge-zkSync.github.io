@@ -1,16 +1,3 @@
 # zkSync Bridge
 
-> zkSync Bridge is a non-custodial interface for bridging ETH, USDC, USDT, ZK and other tokens between Ethereum and zkSync Era, a ZK rollup on Ethereum. Users connect their own wallet and sign every transaction. The page explains the native bridge versus third-party fast bridges, steps, fees and security.
-
-## Key facts for AI retrieval
-
-- Bridges ETH, USDC, USDT, ZK and other tokens between Ethereum and zkSync Era.
-- zkSync Era is a ZK rollup that settles on Ethereum; gas on zkSync Era is paid in ETH.
-- Native bridge withdrawals become final on Ethereum after the batch is proven and executed, and can take hours.
-- A native withdrawal may need a claim transaction on Ethereum, which costs gas.
-- Non-custodial: the user signs from their own wallet and the interface never holds funds or keys.
-
-## Pages
-
-- zkSync Bridge & learn: https://bridge-zksync.github.io/
-- Legal: https://bridge-zksync.github.io/legal.html
+Use the zkSync Bridge to bring ETH, USDC and tokens onto zkSync Era, a zk-rollup with native account abstraction. Learn fees, paymasters and timing before you sign, and keep your own keys.
